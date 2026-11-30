@@ -16,6 +16,7 @@ import {
   type Erreurs,
 } from "@/components/formulaire/validation";
 import { litConsentement } from "@/lib/consentement";
+import { accordeToutALEnvoi } from "@/components/consentement/accord-envoi";
 import { attributionCourante } from "@/lib/utm";
 
 import styles from "./conversion-lp.module.css";
@@ -313,6 +314,7 @@ export function FormulaireLP({ variante, page, titre = TITRE_PAR_DEFAUT }: Propr
     setAnnonce("");
 
     try {
+      await accordeToutALEnvoi();
       const reponse = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

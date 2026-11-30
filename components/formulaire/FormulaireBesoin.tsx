@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 
+import { accordeToutALEnvoi } from "@/components/consentement/accord-envoi";
 import { attributionCourante } from "@/lib/utm";
 import {
   BESOINS,
@@ -229,6 +230,7 @@ export function FormulaireBesoin({ formulaire }: { formulaire: string }) {
     setEnCours(true);
     setAlerte("");
     try {
+      await accordeToutALEnvoi();
       const reponse = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

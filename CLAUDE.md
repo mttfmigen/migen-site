@@ -109,6 +109,12 @@ projet existe.
    cookie tant que rien n'est accordé. Toute balise non Google du conteneur
    reste bloquée par le site (`gtm.blocklist`, `TagManager.tsx`) jusqu'à
    l'accord publicité et suivi commercial.
+   **Décision de Mehdi le 30/11 : envoyer un formulaire vaut accord complet**,
+   annoncé par une phrase en tout petit sous le bouton (`MENTION_ACCORD_ENVOI`),
+   sans case à cocher (averti que la CNIL ne tient pas une phrase seule pour un
+   accord valable). Au clic, `components/consentement/accord-envoi.ts` enregistre
+   l'accord, charge HubSpot et attend `hubspotutk` avant l'envoi, sans recharger.
+   Sans cela HubSpot classait chaque demande en « Trafic direct ».
 6. **Copie en français, jamais de tiret cadratin.** Virgule, parenthèses ou
    deux-points.
 

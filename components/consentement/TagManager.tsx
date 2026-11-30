@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 import type { Choix } from "@/lib/consentement";
 
+import { accordeParUnEnvoi } from "./accord-envoi";
 import { useConsentement } from "./etat";
 
 /**
@@ -110,7 +111,11 @@ export default function TagManager() {
       chargeConteneur(CONTENEUR, actuel);
       return;
     }
-    if (chargement === "sans-tiers" && tiersAutorises(actuel)) location.reload();
+    // Accord donné en envoyant un formulaire : recharger perdrait la demande en
+    // cours. Les balises tierces du conteneur attendront la page suivante.
+    if (chargement === "sans-tiers" && tiersAutorises(actuel) && !accordeParUnEnvoi()) {
+      location.reload();
+    }
   }, [pret, choix]);
 
   return null;

@@ -97,9 +97,9 @@ window._linkedin_data_partner_ids.push('${LINKEDIN}');`}
       {suiviCommercial && HUBSPOT && (
         <Script
           id="hubspot"
-          // Domaine par défaut. Un portail hébergé en Europe se charge depuis
-          // js-eu1.hs-scripts.com : à vérifier pour le portail 148000737.
-          src={`https://js.hs-scripts.com/${HUBSPOT}.js`}
+          // Portail hébergé en Europe (relevé le 30/11 : js.hs-scripts.com
+          // répond 307 vers js-eu1 pour 148000737).
+          src={`https://js-eu1.hs-scripts.com/${HUBSPOT}.js`}
           strategy="afterInteractive"
         />
       )}

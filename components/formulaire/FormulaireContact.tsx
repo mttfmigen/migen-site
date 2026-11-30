@@ -13,6 +13,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 
+import { accordeToutALEnvoi } from "@/components/consentement/accord-envoi";
 import { attributionCourante } from "@/lib/utm";
 import { signaleConversion } from "./conversion";
 import {
@@ -483,6 +484,7 @@ export function FormulaireContact({
     setAnnonce("");
 
     try {
+      await accordeToutALEnvoi();
       const reponse = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -793,9 +795,18 @@ export function MentionsRgpd({ style }: { style: CSSProperties }) {
           le rendu à la capture lisaient un fragment commençant par « . Vos
           informations » et ne le reconnaissaient plus. */}
       <p style={style}>{MENTION_PROSPECTION}</p>
+
+      {/* Décision de Mehdi le 30/11 : envoyer vaut accord, en tout petit
+          (components/consentement/accord-envoi.ts). */}
+      <p style={{ ...style, fontSize: 10, lineHeight: 1.4, opacity: 0.8 }}>
+        {MENTION_ACCORD_ENVOI}
+      </p>
     </>
   );
 }
+
+export const MENTION_ACCORD_ENVOI =
+  "En envoyant ce formulaire, vous acceptez les cookies de mesure d’audience, de publicité et de suivi commercial.";
 
 /** Les erreurs par champ que la route renvoie en 422, limitées aux champs du contact. */
 export function erreursDuServeur(corps: unknown): Erreurs | null {
